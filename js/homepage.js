@@ -136,11 +136,12 @@ const teachingItems = [
     href: "https://xinliulab.github.io/FSU-COP4610-Operating-Systems/",
     evaluations: [
       { label: "F24", href: "./publication/COP4610-0001.fa24OPERATINGSYSTEMS_XinLiu.pdf" },
-      { label: "F25", href: "./publication/COP4610-0002.fa25OPERATINGSYSTEMS_XinLiu.pdf" }
+      { label: "F25", href: "./publication/COP4610-0002.fa25OPERATINGSYSTEMS_XinLiu.pdf" },
+      { label: "S27", href: "https://xinliulab.github.io/FSU-COP4610-Operating-Systems/" }
     ]
   },
   {
-    name: "CIS 5370: Computer Security & Privacy",
+    name: "CIS 5370: Computer Security",
     href: "https://xinliulab.github.io/FSU-CIS5370-Computer-Security/",
     evaluations: [
       { label: "S25", href: "./publication/CIS5370-0001.sp25COMPUTERSECURITY_XinLiu.pdf" }
