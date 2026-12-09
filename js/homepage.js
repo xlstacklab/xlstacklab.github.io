@@ -2,6 +2,11 @@ const newsItems = [
 
 
   {
+    date: "Dec 2026",
+    icon: "milestone",
+    text: "I am recruiting one fully funded Ph.D. student for Fall 2027. See the <a href=\"#hiring\">Ph.D. opening</a> at the top of this page."
+  },
+  {
     date: "August 2026",
     icon: "paper",
     text: "Congratulations to Zhankai Ye and our collaborators! Our GeoMotionGPT paper has been accepted to EMNLP 2026, marking an exciting step toward Physical AI."

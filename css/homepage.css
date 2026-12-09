@@ -1245,6 +1245,30 @@ a {
   color: var(--muted);
 }
 
+.hiring-callout {
+  margin-top: 18px;
+  padding: 14px 18px;
+  border: 1px solid var(--accent);
+  border-left-width: 5px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+}
+
+.hiring-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.hiring-callout p {
+  margin: 6px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
 .panel {
   padding: 24px 26px;
 }
