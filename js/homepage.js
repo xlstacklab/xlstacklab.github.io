@@ -4,7 +4,7 @@ const newsItems = [
   {
     date: "Dec 2026",
     icon: "milestone",
-    text: "I am recruiting one fully funded Ph.D. student for Fall 2027. See the <a href=\"#hiring\">Ph.D. opening</a> at the top of this page."
+    text: "I am recruiting multiple fully funded Ph.D. students for Fall 2027. See the <a href=\"#hiring\">Ph.D. opening</a> at the top of this page."
   },
   {
     date: "August 2026",
