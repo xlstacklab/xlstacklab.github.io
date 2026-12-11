@@ -586,7 +586,7 @@ const publications = [
     links: [
       { label: "Code", href: "https://github.com/xlstacklab/21NSDI_TScatter" },
       // { label: "Circuit", href: "https://github.com/pengyuzhang/HitchHike" },
-      { label: "Presentation", href: "https://www.youtube.com/watch?v=He8KyfwjxqYr" }
+      { label: "Presentation", href: "https://www.youtube.com/watch?v=He8KyfwjxqY" }
     ]
   },
    {
