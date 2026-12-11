@@ -574,9 +574,17 @@ const publications = [
     citationFile: "./citations/tscatter.bib",
     selected: true,
     image: "./Figure/TScatter.png",
+    demo: {
+      page: "./demo/tscatter/",
+      video: "./media/tscatter/demo.mp4",
+      poster: "./media/tscatter/poster.jpg",
+      thumb: "./media/tscatter/thumb.jpg",
+      label: "Live demo",
+      length: "3 min"
+    },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
     links: [
-      { label: "Code", href: "https://github.com/EMDCYY/TScatter" },
+      { label: "Code", href: "https://github.com/xlstacklab/21NSDI_TScatter" },
       // { label: "Circuit", href: "https://github.com/pengyuzhang/HitchHike" },
       { label: "Presentation", href: "https://www.youtube.com/watch?v=He8KyfwjxqYr" }
     ]
@@ -1797,6 +1805,70 @@ function setupPublicationImageViewer() {
   });
 }
 
+function setupDemoVideoModal() {
+  const modal = document.createElement("div");
+  modal.className = "demo-video-modal";
+  modal.setAttribute("aria-hidden", "true");
+  modal.innerHTML = `
+    <div class="demo-video-modal-backdrop" data-demo-close></div>
+    <div class="demo-video-modal-dialog" role="dialog" aria-modal="true" aria-label="Demo video">
+      <button class="demo-video-modal-close" type="button" data-demo-close aria-label="Close video">&times;</button>
+      <video class="demo-video-modal-video" controls playsinline preload="none"></video>
+      <div class="demo-video-modal-bar">
+        <span class="demo-video-modal-title"></span>
+        <a class="demo-video-modal-page" href="#" target="_blank" rel="noopener noreferrer">Open demo page &#8599;</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  const video = modal.querySelector("video");
+  const title = modal.querySelector(".demo-video-modal-title");
+  const pageLink = modal.querySelector(".demo-video-modal-page");
+
+  const closeModal = () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("demo-video-modal-open");
+  };
+
+  const openModal = (trigger) => {
+    video.poster = trigger.dataset.demoPoster || "";
+    video.src = trigger.dataset.demoVideo;
+    title.textContent = trigger.dataset.demoTitle || "";
+    pageLink.hidden = !trigger.dataset.demoPage;
+    pageLink.href = trigger.dataset.demoPage || "#";
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("demo-video-modal-open");
+    video.play().catch(() => {});
+    modal.querySelector(".demo-video-modal-close").focus();
+  };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target instanceof Element ? event.target : event.target.parentElement;
+    const trigger = target?.closest("[data-demo-video]");
+    if (!trigger || trigger.closest(".demo-video-modal")) {
+      return;
+    }
+    event.preventDefault();
+    openModal(trigger);
+  });
+
+  modal.querySelectorAll("[data-demo-close]").forEach((button) => {
+    button.addEventListener("click", closeModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+}
+
 function renderTeaching() {
   const container = document.getElementById("teaching-list");
   container.innerHTML = teachingItems
@@ -2103,16 +2175,26 @@ function renderPublicationCard(pub) {
   const patentLink = patentHref
     ? `<a href="${patentHref}" target="_blank" rel="noopener noreferrer">[${escapeHtml(patentLabel)}]</a>`
     : "";
-  const resourceLinks = [...projectLinkItems, paperLink, ...otherLinkItems, citationButton, patentLink].filter(Boolean).join(" ");
+  const demo = pub.demo && pub.demo.video ? pub.demo : null;
+  const demoLink = demo
+    ? `<a class="pub-demo-link" href="${escapeHtml(demo.page || demo.video)}" data-demo-video="${escapeHtml(demo.video)}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}"><span class="pub-demo-icon" aria-hidden="true"></span>${escapeHtml(demo.label || "Demo")}</a>`
+    : "";
+  const resourceLinks = [demoLink, ...projectLinkItems, paperLink, ...otherLinkItems, citationButton, patentLink].filter(Boolean).join(" ");
   const awardLabel = pub.award ? `<span class="award-label">${pub.award}</span>` : "";
   const awardOfficialLink = pub.award && pub.awardHref
     ? `<a class="award-official-link" href="${pub.awardHref}" target="_blank" rel="noopener noreferrer">[Official]</a>`
     : "";
 
   return `
-    <article class="pub-item" id="${getPublicationId(pub)}" data-area="${getAreas(pub).join(", ")}">
-      <div class="pub-thumb" aria-hidden="${imageSrc ? "false" : "true"}">
-        ${imageSrc ? `
+    <article class="pub-item${demo ? " has-demo" : ""}" id="${getPublicationId(pub)}" data-area="${getAreas(pub).join(", ")}">
+      <div class="pub-thumb${demo ? " pub-thumb-demo" : ""}" aria-hidden="${imageSrc || demo ? "false" : "true"}">
+        ${demo ? `
+          <button class="pub-demo-thumb" type="button" data-demo-video="${escapeHtml(demo.video)}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}" aria-label="Play the live demo video: ${escapeHtml(pub.title)}">
+            <img src="${escapeHtml(demo.thumb || demo.poster)}" alt="${escapeHtml(pub.title)} live demo">
+            <span class="pub-demo-play" aria-hidden="true"></span>
+            <span class="pub-demo-tag">${escapeHtml(demo.label || "Demo")}${demo.length ? ` · ${escapeHtml(demo.length)}` : ""}</span>
+          </button>
+        ` : imageSrc ? `
           <button class="pub-thumb-button" type="button" data-publication-image-src="${escapeHtml(imageSrc)}" data-publication-image-alt="${escapeHtml(pub.title)}" aria-label="Open image: ${escapeHtml(pub.title)}">
             <img src="${imageSrc}" alt="${escapeHtml(pub.title)}">
           </button>
@@ -2457,6 +2539,7 @@ async function init() {
   setupPublicationAreaPanel();
   renderPublications();
   setupPublicationImageViewer();
+  setupDemoVideoModal();
   setupCitationModal();
   setupNavHighlight();
   setupAudioButton();
