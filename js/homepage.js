@@ -576,11 +576,11 @@ const publications = [
     image: "./Figure/TScatter.png",
     demo: {
       page: "./demo/tscatter/",
-      video: "./media/tscatter/demo.mp4",
+      video: "./media/tscatter/demo.mp4?v=3",
       poster: "./media/tscatter/poster.jpg",
       thumb: "./media/tscatter/thumb.jpg",
       label: "Live demo",
-      length: "3 min"
+      length: "4 min"
     },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
     links: [
