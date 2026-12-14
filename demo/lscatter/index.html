@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LScatter hardware demo | XL-Stack Lab</title>
+  <meta name="description" content="Can a low-power tag send data anytime, anywhere? Watch LScatter use an existing LTE downlink to carry the tag’s data. ACM SIGCOMM 2020.">
+  <meta property="og:title" content="LScatter | LTE backscatter at 761 MHz">
+  <meta property="og:description" content="Can a low-power tag send data anytime, anywhere? Watch LScatter use an existing LTE downlink to carry the tag’s data. ACM SIGCOMM 2020.">
+  <meta property="og:image" content="https://xlstacklab.github.io/media/lscatter/poster.jpg">
+  <meta property="og:type" content="video.other">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../Figure/headshot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --line: rgba(226, 232, 240, 0.12);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --gold: #f5b731;
+      --garnet: #a3122e;
+      --crimson: #c8102e;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 85% -10%, rgba(200, 16, 46, 0.22), transparent 60%),
+        radial-gradient(700px 420px at -10% 20%, rgba(245, 183, 49, 0.08), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; }
+
+    header.top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0 8px;
+    }
+    .lab { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .lab img { height: 34px; width: auto; filter: brightness(1.15); }
+    .lab span { color: var(--muted); font-weight: 600; font-size: 0.95rem; }
+    .top nav a {
+      color: var(--muted); text-decoration: none; font-weight: 600; margin-left: 22px; font-size: 0.95rem;
+    }
+    .top nav a:hover { color: var(--text); }
+
+    .hero { padding: 34px 0 22px; }
+    .eyebrow {
+      color: var(--gold); font-weight: 800; letter-spacing: 0.18em; font-size: 0.8rem; text-transform: uppercase;
+    }
+    h1 {
+      margin: 6px 0 4px; font-size: clamp(2.8rem, 6vw, 4.6rem); line-height: 1.02; font-weight: 800;
+      color: var(--gold); letter-spacing: -0.01em;
+    }
+    .tagline { font-size: clamp(1.15rem, 2.2vw, 1.55rem); font-weight: 600; margin: 4px 0 18px; }
+    .paper { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+    .venue {
+      background: var(--gold); color: #1b1407; font-weight: 800; border-radius: 6px; padding: 1px 10px; font-size: 0.95rem;
+    }
+    .ptitle { font-style: italic; font-weight: 600; font-size: 1.12rem; }
+    .authors { color: var(--muted); margin-top: 4px; font-size: 0.98rem; }
+
+    .player {
+      position: relative; margin: 26px 0 0; border-radius: 16px; overflow: hidden; background: #000;
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(200, 16, 46, 0.45), 0 0 60px rgba(200, 16, 46, 0.18);
+    }
+    .player video { display: block; width: 100%; height: 100%; background: #000; }
+    .start {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      border: 0; cursor: pointer; color: #fff; font: inherit;
+      background: linear-gradient(180deg, rgba(11, 15, 23, 0.05) 30%, rgba(11, 15, 23, 0.6)), url("../../media/lscatter/poster.jpg") center / cover;
+    }
+    .start .disc {
+      position: relative; width: 112px; height: 112px; border-radius: 50%;
+      background: linear-gradient(160deg, var(--crimson), #6e1a28);
+      border: 4px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.6), 0 16px 40px rgba(0, 0, 0, 0.5);
+      animation: pulse 2.4s ease-out infinite;
+      transition: transform 180ms ease;
+    }
+    .start .disc::after {
+      content: ""; position: absolute; top: 50%; left: 54%; transform: translate(-50%, -50%);
+      border-style: solid; border-width: 22px 0 22px 34px; border-color: transparent transparent transparent #fff;
+    }
+    .start:hover .disc, .start:focus-visible .disc { transform: scale(1.07); }
+    .start .label {
+      background: rgba(11, 15, 23, 0.8); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 999px;
+      padding: 6px 20px; font-weight: 700; font-size: 1.05rem;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.6), 0 16px 40px rgba(0, 0, 0, 0.5); }
+      70% { box-shadow: 0 0 0 26px rgba(200, 16, 46, 0), 0 16px 40px rgba(0, 0, 0, 0.5); }
+      100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0), 0 16px 40px rgba(0, 0, 0, 0.5); }
+    }
+    @media (prefers-reduced-motion: reduce) { .start .disc { animation: none; } }
+
+    .facts {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 26px 0 8px;
+    }
+    .fact {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 12px;
+    }
+    .fact .k { color: var(--muted); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .fact .v { font-size: 1.7rem; font-weight: 800; line-height: 1.15; margin-top: 4px; }
+    .fact .v small { font-size: 1rem; font-weight: 700; color: var(--muted); }
+    .fact .s { color: var(--text); opacity: 0.86; font-size: 0.95rem; margin-top: 4px; }
+    .fact.hl { border-color: rgba(245, 183, 49, 0.45); }
+    .fact.hl .v { color: var(--gold); }
+    .note { color: var(--muted); font-size: 0.9rem; margin: 6px 0 0; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 18px; border-radius: 999px; text-decoration: none;
+      font-weight: 700; border: 1px solid var(--line); background: var(--panel); transition: transform 150ms ease, border-color 150ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: rgba(226, 232, 240, 0.35); }
+    .btn.primary { background: linear-gradient(130deg, #6e1a28, var(--garnet) 55%, var(--crimson)); border-color: transparent; }
+    .btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 30px 0 10px; }
+    .step { border-top: 3px solid var(--garnet); padding: 12px 2px 0; }
+    .step b { display: block; font-size: 1.05rem; margin-bottom: 2px; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+
+    footer { color: var(--muted); font-size: 0.9rem; padding: 30px 0 40px; border-top: 1px solid var(--line); margin-top: 34px; }
+    footer a { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .how { grid-template-columns: 1fr; }
+      .top nav { display: none; }
+      .start .disc { width: 84px; height: 84px; }
+      .start .disc::after { border-width: 16px 0 16px 25px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="lab" href="../../"><img src="../../Figure/xl-stack-logo-horizontal.png" alt="XL-Stack Lab"><span>Florida State University</span></a>
+      <nav>
+        <a href="../../#publications">Publications</a>
+        <a href="https://github.com/xlstacklab/20SIGCOMM_LScatter">Code</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow">Hardware demo &middot; 761 MHz</div>
+      <h1>LScatter</h1>
+      <div class="tagline">A low-power tag sends data by reflecting an existing LTE downlink</div>
+      <div class="paper">
+        <span class="venue">ACM SIGCOMM 2020</span>
+        <span class="ptitle">Leveraging Ambient LTE Traffic for Ubiquitous Passive Communication</span>
+      </div>
+      <div class="authors">Zicheng Chi, Xin Liu, Wei Wang, Yao Yao, Ting Zhu</div>
+
+      <div class="player">
+        <video id="demo" controls playsinline preload="metadata" poster="../../media/lscatter/poster.jpg">
+          <source src="../../media/lscatter/demo.mp4" type="video/mp4">
+          <track kind="captions" src="../../media/lscatter/demo.en.vtt" srclang="en" label="English">
+        </video>
+        <button class="start" id="start" type="button" aria-label="Play the demo video with sound">
+          <span class="disc" aria-hidden="true"></span>
+          <span class="label">Play the demo &middot; 3:41 &middot; English narration and captions</span>
+        </button>
+      </div>
+
+      <div class="facts">
+        <div class="fact">
+          <div class="k">LTE downlink</div>
+          <div class="v">761 <small>MHz</small></div>
+          <div class="s">20 MHz bandwidth &middot; 100 resource blocks</div>
+        </div>
+        <div class="fact">
+          <div class="k">Tag switch</div>
+          <div class="v">30.72 <small>MHz</small></div>
+          <div class="s">Upper reflection at 791.72 MHz</div>
+        </div>
+        <div class="fact hl">
+          <div class="k">Delivered payload</div>
+          <div class="v">13.93 <small>Mb/s</small></div>
+          <div class="s">1,319 of 1,320 codewords passed</div>
+        </div>
+        <div class="fact hl">
+          <div class="k">BER after LDPC</div>
+          <div class="v">0.00108%</div>
+          <div class="s">15 errors in 1,393,920 payload bits</div>
+        </div>
+      </div>
+      <p class="note">We measured throughput and bit errors in a separate 100 ms capture of all 20 half-frames. We counted the failed codeword as lost for throughput and included its bits in the error count.</p>
+
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/xlstacklab/20SIGCOMM_LScatter">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          Source code
+        </a>
+        <a class="btn" href="../../publication/20sigcomm_lscatter.pdf">Paper (PDF)</a>
+        <a class="btn" href="../../media/lscatter/demo.en.vtt" download>English captions</a>
+        <a class="btn" href="../../media/lscatter/demo.mp4" download>Download video</a>
+      </div>
+
+      <div class="how">
+        <div class="step"><b>1 &middot; Find the timing</b><p>A USRP X300 generates the LTE downlink. The ZedBoard detects the primary synchronization signal every 5 ms.</p></div>
+        <div class="step"><b>2 &middot; Reflect the signal</b><p>The tag rotates the phase of its reflection by 0° or 180° to encode one bit per switch cycle.</p></div>
+        <div class="step"><b>3 &middot; Recover the bits</b><p>A USRP B210 captures the reflection. The receiver cancels common phase error, subtracts interference from neighboring bits and decodes the LDPC code.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="../../">XL-Stack Lab</a>, Department of Computer Science, Florida State University.
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var v = document.getElementById("demo");
+      var s = document.getElementById("start");
+      s.addEventListener("click", function () {
+        s.style.display = "none";
+        v.muted = false;
+        v.play().catch(function () {});
+      });
+      v.addEventListener("play", function () { s.style.display = "none"; });
+    })();
+  </script>
+</body>
+</html>

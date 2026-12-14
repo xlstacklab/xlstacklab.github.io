@@ -627,6 +627,18 @@ const publications = [
     citationFile: "./citations/lscatter.bib",
     selected: true,
     image: "./Figure/LScatter.png",
+    demo: {
+      page: "./demo/lscatter/",
+      video: "./media/lscatter/demo.mp4",
+      captions: "./media/lscatter/demo.en.vtt",
+      poster: "./media/lscatter/poster.jpg",
+      thumb: "./media/lscatter/thumb.jpg",
+      label: "Demo",
+      length: "3:41"
+    },
+    links: [
+      { label: "Code", href: "https://github.com/xlstacklab/20SIGCOMM_LScatter" }
+    ],
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
   },
   {
@@ -1837,6 +1849,15 @@ function setupDemoVideoModal() {
 
   const openModal = (trigger) => {
     video.poster = trigger.dataset.demoPoster || "";
+    video.replaceChildren();
+    if (trigger.dataset.demoCaptions) {
+      const track = document.createElement("track");
+      track.kind = "captions";
+      track.label = "English";
+      track.srclang = "en";
+      track.src = trigger.dataset.demoCaptions;
+      video.appendChild(track);
+    }
     video.src = trigger.dataset.demoVideo;
     title.textContent = trigger.dataset.demoTitle || "";
     pageLink.hidden = !trigger.dataset.demoPage;
@@ -2177,7 +2198,7 @@ function renderPublicationCard(pub) {
     : "";
   const demo = pub.demo && pub.demo.video ? pub.demo : null;
   const demoLink = demo
-    ? `<a class="pub-demo-link" href="${escapeHtml(demo.page || demo.video)}" data-demo-video="${escapeHtml(demo.video)}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}"><span class="pub-demo-icon" aria-hidden="true"></span>${escapeHtml(demo.label || "Demo")}</a>`
+    ? `<a class="pub-demo-link" href="${escapeHtml(demo.page || demo.video)}" data-demo-video="${escapeHtml(demo.video)}" data-demo-captions="${escapeHtml(demo.captions || "")}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}"><span class="pub-demo-icon" aria-hidden="true"></span>${escapeHtml(demo.label || "Demo")}</a>`
     : "";
   const resourceLinks = [demoLink, ...projectLinkItems, paperLink, ...otherLinkItems, citationButton, patentLink].filter(Boolean).join(" ");
   const awardLabel = pub.award ? `<span class="award-label">${pub.award}</span>` : "";
@@ -2189,7 +2210,7 @@ function renderPublicationCard(pub) {
     <article class="pub-item${demo ? " has-demo" : ""}" id="${getPublicationId(pub)}" data-area="${getAreas(pub).join(", ")}">
       <div class="pub-thumb${demo ? " pub-thumb-demo" : ""}" aria-hidden="${imageSrc || demo ? "false" : "true"}">
         ${demo ? `
-          <button class="pub-demo-thumb" type="button" data-demo-video="${escapeHtml(demo.video)}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}" aria-label="Play the live demo video: ${escapeHtml(pub.title)}">
+          <button class="pub-demo-thumb" type="button" data-demo-video="${escapeHtml(demo.video)}" data-demo-captions="${escapeHtml(demo.captions || "")}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}" aria-label="Play the live demo video: ${escapeHtml(pub.title)}">
             <img src="${escapeHtml(demo.thumb || demo.poster)}" alt="${escapeHtml(pub.title)} live demo">
             <span class="pub-demo-play" aria-hidden="true"></span>
             <span class="pub-demo-tag">${escapeHtml(demo.label || "Demo")}${demo.length ? ` · ${escapeHtml(demo.length)}` : ""}</span>
