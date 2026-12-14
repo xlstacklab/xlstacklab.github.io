@@ -579,8 +579,7 @@ const publications = [
       video: "./media/tscatter/demo.mp4?v=4",
       poster: "./media/tscatter/poster.jpg",
       thumb: "./media/tscatter/thumb.jpg",
-      label: "Live demo",
-      length: "5 min"
+      length: "4:51"
     },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
     links: [
@@ -633,7 +632,6 @@ const publications = [
       captions: "./media/lscatter/demo.en.vtt",
       poster: "./media/lscatter/poster.jpg",
       thumb: "./media/lscatter/thumb.jpg",
-      label: "Demo",
       length: "3:41"
     },
     links: [
@@ -2197,8 +2195,9 @@ function renderPublicationCard(pub) {
     ? `<a href="${patentHref}" target="_blank" rel="noopener noreferrer">[${escapeHtml(patentLabel)}]</a>`
     : "";
   const demo = pub.demo && pub.demo.video ? pub.demo : null;
+  const demoLabel = "Live Demo";
   const demoLink = demo
-    ? `<a class="pub-demo-link" href="${escapeHtml(demo.page || demo.video)}" data-demo-video="${escapeHtml(demo.video)}" data-demo-captions="${escapeHtml(demo.captions || "")}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}"><span class="pub-demo-icon" aria-hidden="true"></span>${escapeHtml(demo.label || "Demo")}</a>`
+    ? `<a class="pub-demo-link" href="${escapeHtml(demo.page || demo.video)}" data-demo-video="${escapeHtml(demo.video)}" data-demo-captions="${escapeHtml(demo.captions || "")}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}"><span class="pub-demo-icon" aria-hidden="true"></span>${demoLabel}</a>`
     : "";
   const resourceLinks = [demoLink, ...projectLinkItems, paperLink, ...otherLinkItems, citationButton, patentLink].filter(Boolean).join(" ");
   const awardLabel = pub.award ? `<span class="award-label">${pub.award}</span>` : "";
@@ -2213,7 +2212,7 @@ function renderPublicationCard(pub) {
           <button class="pub-demo-thumb" type="button" data-demo-video="${escapeHtml(demo.video)}" data-demo-captions="${escapeHtml(demo.captions || "")}" data-demo-poster="${escapeHtml(demo.poster || "")}" data-demo-page="${escapeHtml(demo.page || "")}" data-demo-title="${escapeHtml(pub.title)}" aria-label="Play the live demo video: ${escapeHtml(pub.title)}">
             <img src="${escapeHtml(demo.thumb || demo.poster)}" alt="${escapeHtml(pub.title)} live demo">
             <span class="pub-demo-play" aria-hidden="true"></span>
-            <span class="pub-demo-tag">${escapeHtml(demo.label || "Demo")}${demo.length ? ` · ${escapeHtml(demo.length)}` : ""}</span>
+            <span class="pub-demo-tag">${demoLabel}${demo.length ? ` · ${escapeHtml(demo.length)}` : ""}</span>
           </button>
         ` : imageSrc ? `
           <button class="pub-thumb-button" type="button" data-publication-image-src="${escapeHtml(imageSrc)}" data-publication-image-alt="${escapeHtml(pub.title)}" aria-label="Open image: ${escapeHtml(pub.title)}">
