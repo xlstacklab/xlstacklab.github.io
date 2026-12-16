@@ -78,7 +78,7 @@
     .start {
       position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
       border: 0; cursor: pointer; color: #fff; font: inherit;
-      background: linear-gradient(180deg, rgba(11, 15, 23, 0.05) 30%, rgba(11, 15, 23, 0.6)), url("../../media/lscatter/poster.jpg") center / cover;
+      background: linear-gradient(180deg, rgba(11, 15, 23, 0.05) 30%, rgba(11, 15, 23, 0.6)), url("../../media/lscatter/poster.jpg?v=2") center / cover;
     }
     .start .disc {
       position: relative; width: 112px; height: 112px; border-radius: 50%;
@@ -165,8 +165,8 @@
       <div class="authors">Zicheng Chi, Xin Liu, Wei Wang, Yao Yao, Ting Zhu</div>
 
       <div class="player">
-        <video id="demo" controls playsinline preload="metadata" poster="../../media/lscatter/poster.jpg">
-          <source src="../../media/lscatter/demo.mp4" type="video/mp4">
+        <video id="demo" controls playsinline preload="metadata" poster="../../media/lscatter/poster.jpg?v=2">
+          <source src="../../media/lscatter/demo.mp4?v=2" type="video/mp4">
           <track kind="captions" src="../../media/lscatter/demo.en.vtt" srclang="en" label="English">
         </video>
         <button class="start" id="start" type="button" aria-label="Play the demo video with sound">

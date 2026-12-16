@@ -576,10 +576,10 @@ const publications = [
     image: "./Figure/TScatter.png",
     demo: {
       page: "./demo/tscatter/",
-      video: "./media/tscatter/demo.mp4?v=4",
+      video: "./media/tscatter/demo.mp4?v=5",
       poster: "./media/tscatter/poster.jpg",
-      thumb: "./media/tscatter/thumb.jpg",
-      length: "4:51"
+      thumb: "./media/tscatter/thumb.jpg?v=5",
+      length: "4:54"
     },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
     links: [
@@ -628,10 +628,10 @@ const publications = [
     image: "./Figure/LScatter.png",
     demo: {
       page: "./demo/lscatter/",
-      video: "./media/lscatter/demo.mp4",
+      video: "./media/lscatter/demo.mp4?v=2",
       captions: "./media/lscatter/demo.en.vtt",
-      poster: "./media/lscatter/poster.jpg",
-      thumb: "./media/lscatter/thumb.jpg",
+      poster: "./media/lscatter/poster.jpg?v=2",
+      thumb: "./media/lscatter/thumb.jpg?v=2",
       length: "3:41"
     },
     links: [
