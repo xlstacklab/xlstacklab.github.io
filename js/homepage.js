@@ -576,9 +576,9 @@ const publications = [
     image: "./Figure/TScatter.png",
     demo: {
       page: "./demo/tscatter/",
-      video: "./media/tscatter/demo.mp4?v=5",
-      poster: "./media/tscatter/poster.jpg",
-      thumb: "./media/tscatter/thumb.jpg?v=5",
+      video: "https://xlstacklab.github.io/21NSDI_TScatter/media/demo.mp4",
+      poster: "https://xlstacklab.github.io/21NSDI_TScatter/media/poster.jpg",
+      thumb: "https://xlstacklab.github.io/21NSDI_TScatter/media/thumb.jpg",
       length: "4:54"
     },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
@@ -609,9 +609,17 @@ const publications = [
     citationFile: "./citations/vmscatter.bib",
     selected: true,
     image: "./Figure/VMscatter.png",
+    demo: {
+      page: "./demo/vmscatter/",
+      video: "https://xlstacklab.github.io/20NSDI_VMscatter/media/demo.mp4",
+      captions: "https://xlstacklab.github.io/20NSDI_VMscatter/media/demo.en.vtt",
+      poster: "https://xlstacklab.github.io/20NSDI_VMscatter/media/poster.jpg",
+      thumb: "https://xlstacklab.github.io/20NSDI_VMscatter/media/thumb.jpg",
+      length: "4:37"
+    },
     area: ["Battery-Free & Sustainable IoT", "NextG Wireless & Networked Systems"],
     links: [
-      { label: "Code", href: "https://github.com/EMDCYY/VMscatter" },
+      { label: "Code", href: "https://github.com/xlstacklab/20NSDI_VMscatter" },
       // { label: "Circuit", href: "https://github.com/EMDCYY/VMscatter" },
       { label: "Presentation", href: "https://www.youtube.com/watch?v=VmTwuIvwjZ8" }
     ]
@@ -628,10 +636,10 @@ const publications = [
     image: "./Figure/LScatter.png",
     demo: {
       page: "./demo/lscatter/",
-      video: "./media/lscatter/demo.mp4?v=2",
-      captions: "./media/lscatter/demo.en.vtt",
-      poster: "./media/lscatter/poster.jpg?v=2",
-      thumb: "./media/lscatter/thumb.jpg?v=2",
+      video: "https://xlstacklab.github.io/20SIGCOMM_LScatter/media/demo.mp4",
+      captions: "https://xlstacklab.github.io/20SIGCOMM_LScatter/media/demo.en.vtt",
+      poster: "https://xlstacklab.github.io/20SIGCOMM_LScatter/media/poster.jpg",
+      thumb: "https://xlstacklab.github.io/20SIGCOMM_LScatter/media/thumb.jpg",
       length: "3:41"
     },
     links: [
