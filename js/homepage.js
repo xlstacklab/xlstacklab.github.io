@@ -1910,8 +1910,8 @@ function renderTeaching() {
         <article class="teaching-item">
           <div class="teaching-item-top">
             <div class="teaching-course">
-              ${course.href ? `<a href="${course.href}" target="_blank" rel="noopener noreferrer">${course.name}</a>` : `<span>${course.name}</span>`}
-              ${course.current ? `<span class="teaching-current">(${course.current}, in progress)</span>` : ""}
+              <span>${course.name}</span>
+              ${course.current ? `<a class="teaching-current" href="${course.href}" target="_blank" rel="noopener noreferrer">${course.current} ongoing</a>` : ""}
             </div>
             <div class="eval-links">Evaluations: ${evalHtml}</div>
           </div>

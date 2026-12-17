@@ -2183,9 +2183,20 @@ a {
 }
 
 .teaching-current {
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-left: 6px;
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.teaching-current:hover {
+  background: var(--accent-deep);
+  color: #fff;
 }
 
 .eval-links {
