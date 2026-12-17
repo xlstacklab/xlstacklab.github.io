@@ -2182,6 +2182,12 @@ a {
   flex-wrap: wrap;
 }
 
+.teaching-current {
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-left: 6px;
+}
+
 .eval-links {
   color: var(--muted);
   font-size: 0.95rem;

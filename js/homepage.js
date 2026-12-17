@@ -139,22 +139,20 @@ const teachingItems = [
   {
     name: "COP 4610: Operating Systems",
     href: "https://xinliulab.github.io/FSU-COP4610-Operating-Systems/",
+    current: "S27",
     evaluations: [
       { label: "F24", href: "./publication/COP4610-0001.fa24OPERATINGSYSTEMS_XinLiu.pdf" },
-      { label: "F25", href: "./publication/COP4610-0002.fa25OPERATINGSYSTEMS_XinLiu.pdf" },
-      { label: "S27", href: "https://xinliulab.github.io/FSU-COP4610-Operating-Systems/" }
+      { label: "F25", href: "./publication/COP4610-0002.fa25OPERATINGSYSTEMS_XinLiu.pdf" }
     ]
   },
   {
     name: "CIS 5370: Computer Security",
-    href: "https://xinliulab.github.io/FSU-CIS5370-Computer-Security/",
     evaluations: [
       { label: "S25", href: "./publication/CIS5370-0001.sp25COMPUTERSECURITY_XinLiu.pdf" }
     ]
   },
   {
     name: "CIS 4930/5930: Future Edge Networks and Distributed Intelligence",
-    href: "https://xinliulab.github.io/FSU-CIS4930-CIS5930-Future-Edge-Networks/",
     evaluations: [
       { label: "S26", href: "./publication/CIS4930-0001.sp26SPCLTPCSCOMPSCI_XinLiu.pdf" },
       { label: "F26", href: "./publication/CIS4930-0001.fa26SPCLTPCSCOMPSCI_XinLiu.pdf" }
@@ -1911,7 +1909,10 @@ function renderTeaching() {
       return `
         <article class="teaching-item">
           <div class="teaching-item-top">
-            <a href="${course.href}" target="_blank" rel="noopener noreferrer">${course.name}</a>
+            <div class="teaching-course">
+              ${course.href ? `<a href="${course.href}" target="_blank" rel="noopener noreferrer">${course.name}</a>` : `<span>${course.name}</span>`}
+              ${course.current ? `<span class="teaching-current">(${course.current}, in progress)</span>` : ""}
+            </div>
             <div class="eval-links">Evaluations: ${evalHtml}</div>
           </div>
         </article>
