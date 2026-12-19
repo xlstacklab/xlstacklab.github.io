@@ -168,14 +168,6 @@ const serviceLines = [
 
 const students = [
   {
-    name: "Yihao Huang",
-    href: "",
-    currentRole: "Ph.D.",
-    period: "2026 - now",
-    initialPosition: "",
-    publications: []
-  },
-  {
     name: "Zhuoyuan Liu",
     href: "",
     currentRole: "Ph.D.",
